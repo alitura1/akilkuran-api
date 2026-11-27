@@ -1,0 +1,2187 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Ak\u0131l Kuran API",
+        "version": "1",
+        "description": "Ak\u0131l Kuran herkese a\u00e7\u0131k API v1. Anahtar akilkuran.com/api sayfas\u0131ndan al\u0131n\u0131r; `Authorization: Bearer akk_\u2026`. Sunucu taraf\u0131 kullan\u0131m i\u00e7indir (CORS a\u00e7\u0131k de\u011fil). Meallerin haklar\u0131 sahiplerine aittir; al\u0131nt\u0131da yazar\u0131n ad\u0131 belirtilmelidir."
+    },
+    "servers": [
+        {
+            "url": "https://akilkuran.com/api/v1"
+        }
+    ],
+    "security": [
+        {
+            "bearerAuth": []
+        }
+    ],
+    "paths": {
+        "/surahs": {
+            "get": {
+                "operationId": "surahs",
+                "summary": "Sure listesi (114)",
+                "description": "H\u0131z s\u0131n\u0131r\u0131: Dakikada 60, g\u00fcnde 10000.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Ba\u015far\u0131l\u0131",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Reset": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Epoch saniye"
+                            },
+                            "X-API-Version": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "1"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Sure"
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "`invalid_api_key`, `missing_api_key`, `key_revoked`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "`rate_limited`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "`internal_error`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/surahs/{id}": {
+            "get": {
+                "operationId": "surah",
+                "summary": "Sure ve ayetleri (se\u00e7ilen mealle)",
+                "description": "H\u0131z s\u0131n\u0131r\u0131: Dakikada 60, g\u00fcnde 10000.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "Sure numaras\u0131 (1\u2013114).",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 114
+                        }
+                    },
+                    {
+                        "name": "author",
+                        "in": "query",
+                        "required": false,
+                        "description": "Meal kimli\u011fi (`GET /authors`). Yoksa varsay\u0131lan meal.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Ba\u015far\u0131l\u0131",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Reset": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Epoch saniye"
+                            },
+                            "X-API-Version": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "1"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/SureAyetli"
+                                        },
+                                        "meta": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "`invalid_parameter`, `query_too_short`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "`invalid_api_key`, `missing_api_key`, `key_revoked`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "`not_found`, `surah_not_found`, `verse_not_found`, `root_not_found`, `author_not_found`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "`rate_limited`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "`internal_error`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/surahs/{id}/verses/{n}": {
+            "get": {
+                "operationId": "verse",
+                "summary": "Tek ayet",
+                "description": "H\u0131z s\u0131n\u0131r\u0131: Dakikada 60, g\u00fcnde 10000.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "Sure numaras\u0131 (1\u2013114).",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 114
+                        }
+                    },
+                    {
+                        "name": "n",
+                        "in": "path",
+                        "required": true,
+                        "description": "Surenin i\u00e7indeki ayet numaras\u0131.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "author",
+                        "in": "query",
+                        "required": false,
+                        "description": "Meal kimli\u011fi (`GET /authors`). Yoksa varsay\u0131lan meal.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Ba\u015far\u0131l\u0131",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Reset": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Epoch saniye"
+                            },
+                            "X-API-Version": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "1"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/AyetDetay"
+                                        },
+                                        "meta": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "`invalid_parameter`, `query_too_short`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "`invalid_api_key`, `missing_api_key`, `key_revoked`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "`not_found`, `surah_not_found`, `verse_not_found`, `root_not_found`, `author_not_found`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "`rate_limited`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "`internal_error`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/surahs/{id}/verses/{n}/translations": {
+            "get": {
+                "operationId": "translations",
+                "summary": "Ayetin yay\u0131na a\u00e7\u0131k t\u00fcm mealleri",
+                "description": "H\u0131z s\u0131n\u0131r\u0131: Dakikada 60, g\u00fcnde 10000.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "Sure numaras\u0131 (1\u2013114).",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 114
+                        }
+                    },
+                    {
+                        "name": "n",
+                        "in": "path",
+                        "required": true,
+                        "description": "Surenin i\u00e7indeki ayet numaras\u0131.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Ba\u015far\u0131l\u0131",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Reset": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Epoch saniye"
+                            },
+                            "X-API-Version": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "1"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Ceviri"
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "`invalid_parameter`, `query_too_short`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "`invalid_api_key`, `missing_api_key`, `key_revoked`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "`not_found`, `surah_not_found`, `verse_not_found`, `root_not_found`, `author_not_found`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "`rate_limited`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "`internal_error`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/surahs/{id}/verses/{n}/words": {
+            "get": {
+                "operationId": "words",
+                "summary": "Kelime kelime \u00e7\u00f6z\u00fcmleme (k\u00f6k ve morfoloji)",
+                "description": "H\u0131z s\u0131n\u0131r\u0131: Dakikada 60, g\u00fcnde 10000.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "description": "Sure numaras\u0131 (1\u2013114).",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 114
+                        }
+                    },
+                    {
+                        "name": "n",
+                        "in": "path",
+                        "required": true,
+                        "description": "Surenin i\u00e7indeki ayet numaras\u0131.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Ba\u015far\u0131l\u0131",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Reset": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Epoch saniye"
+                            },
+                            "X-API-Version": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "1"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Kelime"
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "`invalid_parameter`, `query_too_short`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "`invalid_api_key`, `missing_api_key`, `key_revoked`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "`not_found`, `surah_not_found`, `verse_not_found`, `root_not_found`, `author_not_found`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "`rate_limited`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "`internal_error`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/roots": {
+            "get": {
+                "operationId": "roots",
+                "summary": "K\u00f6k listesi (sayfal\u0131)",
+                "description": "H\u0131z s\u0131n\u0131r\u0131: Dakikada 60, g\u00fcnde 10000.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "description": "Sayfa (1\u2019den).",
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Sayfa boyu (en \u00e7ok 200).",
+                        "schema": {
+                            "type": "integer",
+                            "default": 50,
+                            "minimum": 1,
+                            "maximum": 200
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Ba\u015far\u0131l\u0131",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Reset": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Epoch saniye"
+                            },
+                            "X-API-Version": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "1"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/KokOzet"
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "`invalid_parameter`, `query_too_short`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "`invalid_api_key`, `missing_api_key`, `key_revoked`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "`rate_limited`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "`internal_error`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/roots/{latin}": {
+            "get": {
+                "operationId": "root",
+                "summary": "K\u00f6k ayr\u0131nt\u0131s\u0131: t\u00fcrevler, d\u00f6rt klasik s\u00f6zl\u00fck, kavramlar",
+                "description": "H\u0131z s\u0131n\u0131r\u0131: Dakikada 60, g\u00fcnde 10000.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "latin",
+                        "in": "path",
+                        "required": true,
+                        "description": "K\u00f6k\u00fcn Latin (Buckwalter) kodu, \u00f6r. `Alh`, `rHm`.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "tam",
+                        "in": "query",
+                        "required": false,
+                        "description": "`1` ise s\u00f6zl\u00fck metinleri k\u0131rp\u0131lmadan d\u00f6ner.",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "1"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Ba\u015far\u0131l\u0131",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Reset": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Epoch saniye"
+                            },
+                            "X-API-Version": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "1"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/KokDetay"
+                                        },
+                                        "meta": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "`invalid_parameter`, `query_too_short`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "`invalid_api_key`, `missing_api_key`, `key_revoked`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "`not_found`, `surah_not_found`, `verse_not_found`, `root_not_found`, `author_not_found`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "`rate_limited`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "`internal_error`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/roots/{latin}/verses": {
+            "get": {
+                "operationId": "rootVerses",
+                "summary": "K\u00f6k\u00fcn ge\u00e7ti\u011fi ayetler (sayfal\u0131)",
+                "description": "H\u0131z s\u0131n\u0131r\u0131: Dakikada 60, g\u00fcnde 10000.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "latin",
+                        "in": "path",
+                        "required": true,
+                        "description": "K\u00f6k\u00fcn Latin kodu.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "description": "Sayfa (1\u2019den).",
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Sayfa boyu (en \u00e7ok 100).",
+                        "schema": {
+                            "type": "integer",
+                            "default": 50,
+                            "minimum": 1,
+                            "maximum": 100
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Ba\u015far\u0131l\u0131",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Reset": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Epoch saniye"
+                            },
+                            "X-API-Version": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "1"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/KokAyet"
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "`invalid_parameter`, `query_too_short`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "`invalid_api_key`, `missing_api_key`, `key_revoked`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "`not_found`, `surah_not_found`, `verse_not_found`, `root_not_found`, `author_not_found`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "`rate_limited`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "`internal_error`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/concepts": {
+            "get": {
+                "operationId": "concepts",
+                "summary": "Yay\u0131ndaki kavramlar (taslaklar hari\u00e7)",
+                "description": "H\u0131z s\u0131n\u0131r\u0131: Dakikada 60, g\u00fcnde 10000.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Ba\u015far\u0131l\u0131",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Reset": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Epoch saniye"
+                            },
+                            "X-API-Version": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "1"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Kavram"
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "`invalid_api_key`, `missing_api_key`, `key_revoked`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "`rate_limited`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "`internal_error`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/concepts/{slug}": {
+            "get": {
+                "operationId": "concept",
+                "summary": "Kavram ayr\u0131nt\u0131s\u0131 ve ilgili ayetler",
+                "description": "H\u0131z s\u0131n\u0131r\u0131: Dakikada 60, g\u00fcnde 10000.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "description": "Kavram kimli\u011fi.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Ba\u015far\u0131l\u0131",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Reset": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Epoch saniye"
+                            },
+                            "X-API-Version": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "1"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/KavramDetay"
+                                        },
+                                        "meta": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "`invalid_api_key`, `missing_api_key`, `key_revoked`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "`not_found`, `surah_not_found`, `verse_not_found`, `root_not_found`, `author_not_found`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "`rate_limited`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "`internal_error`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/verses/{sure}/{ayet}/related": {
+            "get": {
+                "operationId": "related",
+                "summary": "\u0130lgili ayetler",
+                "description": "H\u0131z s\u0131n\u0131r\u0131: Dakikada 60, g\u00fcnde 10000.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "sure",
+                        "in": "path",
+                        "required": true,
+                        "description": "Sure numaras\u0131.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 114
+                        }
+                    },
+                    {
+                        "name": "ayet",
+                        "in": "path",
+                        "required": true,
+                        "description": "Ayet numaras\u0131.",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Ba\u015far\u0131l\u0131",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Reset": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Epoch saniye"
+                            },
+                            "X-API-Version": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "1"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/IlgiliAyet"
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "`invalid_parameter`, `query_too_short`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "`invalid_api_key`, `missing_api_key`, `key_revoked`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "`not_found`, `surah_not_found`, `verse_not_found`, `root_not_found`, `author_not_found`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "`rate_limited`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "`internal_error`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/authors": {
+            "get": {
+                "operationId": "authors",
+                "summary": "Yay\u0131na a\u00e7\u0131k mealler",
+                "description": "H\u0131z s\u0131n\u0131r\u0131: Dakikada 60, g\u00fcnde 10000.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "Ba\u015far\u0131l\u0131",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Reset": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Epoch saniye"
+                            },
+                            "X-API-Version": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "1"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Yazar"
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "`invalid_api_key`, `missing_api_key`, `key_revoked`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "`rate_limited`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "`internal_error`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/search": {
+            "get": {
+                "operationId": "search",
+                "summary": "Ayet / kelime / meal i\u00e7i metin aramas\u0131",
+                "description": "H\u0131z s\u0131n\u0131r\u0131: Dakikada 20 (ayr\u0131ca genel 60/dk ve g\u00fcnde 10000).",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": true,
+                        "description": "En az 3 karakter.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "description": "Sayfa (1\u2019den).",
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "lang",
+                        "in": "query",
+                        "required": false,
+                        "description": "Meal dili s\u00fczgeci.",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "tr",
+                                "en"
+                            ],
+                            "default": "tr"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Ba\u015far\u0131l\u0131",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Remaining": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            },
+                            "X-RateLimit-Reset": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Epoch saniye"
+                            },
+                            "X-API-Version": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "1"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/AramaSonucu"
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "`invalid_parameter`, `query_too_short`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "`invalid_api_key`, `missing_api_key`, `key_revoked`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "`rate_limited`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "`internal_error`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Hata"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "description": "`akk_` ile ba\u015flayan API anahtar\u0131."
+            }
+        },
+        "schemas": {
+            "Hata": {
+                "type": "object",
+                "required": [
+                    "error"
+                ],
+                "properties": {
+                    "error": {
+                        "type": "object",
+                        "required": [
+                            "code",
+                            "message"
+                        ],
+                        "properties": {
+                            "code": {
+                                "type": "string",
+                                "enum": [
+                                    "invalid_api_key",
+                                    "missing_api_key",
+                                    "key_revoked",
+                                    "rate_limited",
+                                    "not_found",
+                                    "surah_not_found",
+                                    "verse_not_found",
+                                    "root_not_found",
+                                    "author_not_found",
+                                    "invalid_parameter",
+                                    "query_too_short",
+                                    "upstream_unavailable",
+                                    "internal_error"
+                                ]
+                            },
+                            "message": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            },
+            "Sure": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "ad": {
+                        "type": "string"
+                    },
+                    "ad_en": {
+                        "type": "string"
+                    },
+                    "ad_arapca": {
+                        "type": "string"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "ayet_sayisi": {
+                        "type": "integer"
+                    },
+                    "anlam_tr": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Meal": {
+                "type": [
+                    "object",
+                    "null"
+                ],
+                "properties": {
+                    "yazar_id": {
+                        "type": "string",
+                        "description": "Meal kimli\u011fi, \u00f6r. `tr-105`."
+                    },
+                    "yazar": {
+                        "type": "string"
+                    },
+                    "metin": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "atif": {
+                        "type": "string"
+                    },
+                    "dipnotlar": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "hata": {
+                        "type": "string",
+                        "description": "`upstream_unavailable` \u2014 canl\u0131 kaynak yan\u0131t vermedi."
+                    }
+                }
+            },
+            "SureAyetli": {
+                "type": "object",
+                "properties": {
+                    "sure": {
+                        "$ref": "#/components/schemas/Sure"
+                    },
+                    "ayetler": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "ayet": {
+                                    "type": "integer"
+                                },
+                                "arapca": {
+                                    "type": "string"
+                                },
+                                "okunus": {
+                                    "type": "string"
+                                },
+                                "meal": {
+                                    "$ref": "#/components/schemas/Meal"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "AyetDetay": {
+                "type": "object",
+                "properties": {
+                    "sure": {
+                        "type": "integer"
+                    },
+                    "ayet": {
+                        "type": "integer"
+                    },
+                    "arapca": {
+                        "type": "string"
+                    },
+                    "okunus": {
+                        "type": "string"
+                    },
+                    "meal": {
+                        "$ref": "#/components/schemas/Meal"
+                    },
+                    "kelime_sayisi": {
+                        "type": "integer"
+                    },
+                    "kokler": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "description": "K\u00f6k Latin kodu"
+                        }
+                    },
+                    "kunye": {
+                        "type": "object",
+                        "description": "Sure k\u00fcnyesi."
+                    }
+                }
+            },
+            "Ceviri": {
+                "type": "object",
+                "properties": {
+                    "yazar_id": {
+                        "type": "string"
+                    },
+                    "yazar": {
+                        "type": "string"
+                    },
+                    "ad": {
+                        "type": "string"
+                    },
+                    "dil": {
+                        "type": "string"
+                    },
+                    "metin": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "atif": {
+                        "type": "string"
+                    },
+                    "lisans_notu": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "dipnotlar": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "hata": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Kelime": {
+                "type": "object",
+                "properties": {
+                    "sira": {
+                        "type": "integer",
+                        "description": "1'den ba\u015flar."
+                    },
+                    "arapca": {
+                        "type": "string"
+                    },
+                    "okunus": {
+                        "type": "string"
+                    },
+                    "anlam_tr": {
+                        "type": "string"
+                    },
+                    "kok": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "latin": {
+                                "type": "string"
+                            },
+                            "arapca": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        }
+                    },
+                    "morfoloji": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "tur": {
+                                "type": "string"
+                            },
+                            "etiketler": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "lemma": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "KokOzet": {
+                "type": "object",
+                "properties": {
+                    "latin": {
+                        "type": "string"
+                    },
+                    "arapca": {
+                        "type": "string"
+                    },
+                    "kisa_anlam": {
+                        "type": "string"
+                    }
+                }
+            },
+            "KokDetay": {
+                "type": "object",
+                "properties": {
+                    "latin": {
+                        "type": "string"
+                    },
+                    "arapca": {
+                        "type": "string"
+                    },
+                    "anlam": {
+                        "type": "string"
+                    },
+                    "okunus": {
+                        "type": "string"
+                    },
+                    "toplam_gecis": {
+                        "type": "integer"
+                    },
+                    "ayet_sayisi": {
+                        "type": "integer"
+                    },
+                    "turevler": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "arapca": {
+                                    "type": "string"
+                                },
+                                "okunus": {
+                                    "type": "string"
+                                },
+                                "anlam_tr": {
+                                    "type": "string"
+                                },
+                                "adet": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "sozlukler": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "kaynak": {
+                                    "type": "string"
+                                },
+                                "yazar": {
+                                    "type": "string"
+                                },
+                                "madde": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "metin": {
+                                    "type": "string"
+                                },
+                                "cilt": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "sayfa": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "kirpildi": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    },
+                    "kavramlar": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "KokAyet": {
+                "type": "object",
+                "properties": {
+                    "sure": {
+                        "type": "integer"
+                    },
+                    "ayet": {
+                        "type": "integer"
+                    },
+                    "arapca_bicim": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "okunus": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "Kavram": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string"
+                    },
+                    "ad": {
+                        "type": "string"
+                    },
+                    "ad_arapca": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "ozet": {
+                        "type": "string"
+                    },
+                    "kokler": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "KavramDetay": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string"
+                    },
+                    "ad": {
+                        "type": "string"
+                    },
+                    "ad_arapca": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "ozet": {
+                        "type": "string"
+                    },
+                    "kokler": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "ayetler": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "sure": {
+                                    "type": "integer"
+                                },
+                                "ayet": {
+                                    "type": "integer"
+                                },
+                                "anahtar": {
+                                    "type": "boolean"
+                                },
+                                "baglam": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "IlgiliAyet": {
+                "type": "object",
+                "properties": {
+                    "sure": {
+                        "type": "integer"
+                    },
+                    "ayet": {
+                        "type": "integer"
+                    },
+                    "neden": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Yazar": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "yazar": {
+                        "type": "string"
+                    },
+                    "ad": {
+                        "type": "string"
+                    },
+                    "dil": {
+                        "type": "string"
+                    },
+                    "varsayilan": {
+                        "type": "boolean"
+                    },
+                    "atif": {
+                        "type": "string"
+                    },
+                    "lisans_notu": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "AramaSonucu": {
+                "type": "object",
+                "properties": {
+                    "sure": {
+                        "type": "integer"
+                    },
+                    "ayet": {
+                        "type": "integer"
+                    },
+                    "arapca": {
+                        "type": "string"
+                    },
+                    "meal": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "yazar_id": {
+                                "type": "string"
+                            },
+                            "yazar": {
+                                "type": "string"
+                            },
+                            "metin": {
+                                "type": "string"
+                            },
+                            "atif": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "vurgu": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "description": "E\u015fle\u015fen arama terimi"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "x-rate-limits": {
+        "genel_dakika": 60,
+        "arama_dakika": 20,
+        "gun": 10000
+    }
+}
