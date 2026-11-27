@@ -135,7 +135,7 @@
                         "name": "author",
                         "in": "query",
                         "required": false,
-                        "description": "Meal kimli\u011fi (`GET /authors`). Yoksa varsay\u0131lan meal.",
+                        "description": "Meal kimli\u011fi (`GET /authors`). Yoksa anahtar sahibinin varsay\u0131lan meali; onun da tercihi yoksa sitenin varsay\u0131lan meali.",
                         "schema": {
                             "type": "string"
                         }
@@ -276,7 +276,7 @@
                         "name": "author",
                         "in": "query",
                         "required": false,
-                        "description": "Meal kimli\u011fi (`GET /authors`). Yoksa varsay\u0131lan meal.",
+                        "description": "Meal kimli\u011fi (`GET /authors`). Yoksa anahtar sahibinin varsay\u0131lan meali; onun da tercihi yoksa sitenin varsay\u0131lan meali.",
                         "schema": {
                             "type": "string"
                         }
@@ -384,7 +384,7 @@
         "/surahs/{id}/verses/{n}/translations": {
             "get": {
                 "operationId": "translations",
-                "summary": "Ayetin yay\u0131na a\u00e7\u0131k t\u00fcm mealleri",
+                "summary": "Ayetin kar\u015f\u0131la\u015ft\u0131rmal\u0131 mealleri (kullan\u0131c\u0131n\u0131n ya da sitenin kar\u015f\u0131la\u015ft\u0131rma k\u00fcmesi; set=all hepsi)",
                 "description": "H\u0131z s\u0131n\u0131r\u0131: Dakikada 60, g\u00fcnde 10000.",
                 "security": [
                     {
@@ -411,6 +411,20 @@
                         "schema": {
                             "type": "integer",
                             "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "set",
+                        "in": "query",
+                        "required": false,
+                        "description": "`compare` (varsay\u0131lan): anahtar sahibinin se\u00e7ti\u011fi kar\u015f\u0131la\u015ft\u0131rma mealleri, se\u00e7im yoksa sitenin varsay\u0131lan k\u00fcmesi. `all`: yay\u0131ndaki b\u00fct\u00fcn mealler.",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "compare",
+                                "all"
+                            ],
+                            "default": "compare"
                         }
                     }
                 ],
@@ -2123,6 +2137,9 @@
                         "type": "string"
                     },
                     "varsayilan": {
+                        "type": "boolean"
+                    },
+                    "karsilastirma": {
                         "type": "boolean"
                     },
                     "atif": {
