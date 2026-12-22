@@ -2,7 +2,7 @@
 import os
 import requests
 
-TABAN = "https://akilkuran.com/api/v1"
+TABAN = os.environ.get("AKIL_KURAN_TABAN", "https://akilkuran.com/api/v1")
 anahtar = os.environ["AKIL_KURAN_ANAHTAR"]
 
 

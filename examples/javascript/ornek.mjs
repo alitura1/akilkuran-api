@@ -1,5 +1,5 @@
-// Node 18+  ·  AKIL_KURAN_ANAHTAR=akk_... node ornek.mjs
-const TABAN = 'https://akilkuran.com/api/v1';
+// Node 18+  ·  AKIL_KURAN_ANAHTAR=akk_... node ornek.mjs  (AKIL_KURAN_TABAN: isteğe bağlı, yerel sahte sunucu için)
+const TABAN = process.env.AKIL_KURAN_TABAN ?? 'https://akilkuran.com/api/v1';
 const anahtar = process.env.AKIL_KURAN_ANAHTAR;
 if (!anahtar) throw new Error('AKIL_KURAN_ANAHTAR tanımlı değil');
 
