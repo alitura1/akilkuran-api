@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.alitura1/akilkuran",
+  "title": "Akıl Kuran",
+  "description": "Qur'an research: verses, Turkish translations, word analysis, Arabic roots, concepts. Read-only.",
+  "version": "1.0.0",
+  "websiteUrl": "https://akilkuran.com/docs/mcp",
+  "repository": { "url": "https://github.com/alitura1/akilkuran-api", "source": "github" },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://akilkuran.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Free API key from https://akilkuran.com/docs/api, sent as: Bearer akk_...",
+          "value": "Bearer {api_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "api_key": { "description": "Akıl Kuran API key (starts with akk_)", "isRequired": true, "isSecret": true }
+          }
+        }
+      ]
+    }
+  ]
+}
