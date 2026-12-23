@@ -57,6 +57,7 @@ Başarı `{ "data": …, "meta": … }`, hata `{ "error": { "code": "…", "mess
 ## Lisans ve atıf
 
 - Bu depodaki **örnek kod** MIT lisanslıdır ([`LICENSE`](LICENSE)). **Veri** bu lisansın kapsamında değildir; veri lisansı sitedeki koşullara tabidir.
+- **Ticari kullanım serbesttir.** API'yi ticari olsun olmasın her projede ücretsiz kullanabilirsin. Kaynak göstermek zorunludur: Akıl Kuran'ı (akilkuran.com) ve kullandığın mealin yazarını, kullanıcıların görebileceği bir yerde belirt.
 - **Veri** için [`VERI-ATFI.md`](VERI-ATFI.md) dosyasına bak: meallerin hakları sahiplerine aittir, alıntıda yazar adı belirtilmelidir; kelime çözümü Quranic Arabic Corpus atfı taşır (her yanıtta `kunye`).
 - Kötüye kullanımda anahtar iptal edilebilir.
 
@@ -117,6 +118,7 @@ A **free** REST API and remote MCP server for the Qur'an text, Turkish translati
 - Auth: **API key required**, free. Create an account at <https://akilkuran.com>, then generate a key (`akk_…`) under "API anahtarlarım" in the [API docs](https://akilkuran.com/docs/api). It is shown once. Send it as `Authorization: Bearer akk_…`. Requests without a key return `401`.
 - Server-side use only: CORS is **not** enabled, so do not call the API from a browser with your key.
 - Rate limits (per key): 60 requests/minute (20/minute for `/search`), 10,000/day (resets at UTC midnight). `429` with `Retry-After` when exceeded; `X-RateLimit-*` headers on every response.
+- **Commercial use is allowed.** You can use the API for free in commercial and non-commercial projects. Attribution is required: credit Akıl Kuran (akilkuran.com) and the translator of any translation you show, where your users can see it. This does not cover the translators' own rights; if you publish a translation in a commercial product, follow its author's or publisher's terms too.
 - Responses: success `{ "data": …, "meta": … }`, error `{ "error": { "code": "…", "message": "…" } }`.
 
 ```bash
